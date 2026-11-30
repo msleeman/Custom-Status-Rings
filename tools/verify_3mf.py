@@ -4,7 +4,7 @@ For every ring: each part file exists and is listed in the rels, each mesh is
 watertight with positive volume, and the ring/text parts carry the expected
 filament numbers. Prints the ring count, plate extents and filament use.
 
-    py tools\\verify_3mf.py examples\\spells_4_filaments.3mf
+    py tools\\verify_3mf.py status_rings.3mf
 """
 import collections
 import sys

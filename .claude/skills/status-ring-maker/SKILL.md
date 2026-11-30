@@ -161,7 +161,7 @@ layout the 3MF export uses, so the plate preview matches the file.
 
 ## Checking changes
 
-1. `py tools\verify_3mf.py examples\*.3mf` after regenerating examples: every mesh watertight, right filaments.
+1. `py tools\verify_3mf.py <file>.3mf` on a plate you built (e.g. from `examples\*.txt`): every mesh watertight, right filaments.
 2. Geometry or font changes: build a plate, look at it with `tools\render_plate.py`, and slice it
    with Bambu Studio's command line if it is installed.
 3. Window changes: `py tools\gui_screenshot.py docs` writes window.png and plate_preview.png with

@@ -1,6 +1,6 @@
 r"""Draw a top-down picture of a 3MF plate written by status_ring.py (ring = dark, text = white).
 
-    py tools\render_plate.py examples\example_7_words_full_plate.3mf plate.png
+    py tools\render_plate.py status_rings.3mf plate.png
 """
 import sys, zipfile, numpy as np, xml.etree.ElementTree as ET
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
