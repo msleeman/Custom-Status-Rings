@@ -1384,7 +1384,8 @@ def run_gui(base: RingParams, initial: list[RingSpec] | None = None, bed: float 
 
     switch.bind("<Button-1>", toggle_advanced)
     adv_lbl.bind("<Button-1>", toggle_advanced)
-    ttk.Button(bar, text="Clear", command=lambda: set_specs([])).pack(side="right")
+    # Clear: every slot empty, with an AMS slot 1 ring and AMS slot 2 letters
+    ttk.Button(bar, text="Clear", command=lambda: set_specs([], (1, 2))).pack(side="right")
 
     # ---- right: ring preview --------------------------------------------
     right = ttk.LabelFrame(main, text="Ring Preview", padding=8, style="Panel.TLabelframe")
@@ -1528,7 +1529,7 @@ def run_gui(base: RingParams, initial: list[RingSpec] | None = None, bed: float 
         vals = fil_values()
         for cb in combos:
             cb.configure(values=vals)
-        for wv, rv, tv, nv, hv in slots:
+        for wv, rv, tv, hv in slots:
             rv.set(fil_label(fil_num(rv.get(), ring_default)))
             tv.set(fil_label(fil_num(tv.get(), text_default)))
         for paint in swatch_painters:
@@ -1612,7 +1613,10 @@ def run_gui(base: RingParams, initial: list[RingSpec] | None = None, bed: float 
         draw_plate()
 
     # ---- files ------------------------------------------------------------
-    def set_specs(lst):
+    def set_specs(lst, empty=None):
+        """Put these rings in the slots, replacing everything; the slots after them are emptied.
+        empty: (ring, letters) filaments for the emptied slots (default: Black ring, White letters)."""
+        empty_ring, empty_text = empty or (ring_default, text_default)
         for i, (wv, rv, tv, hv) in enumerate(slots):
             if i < len(lst):
                 s = lst[i] if isinstance(lst[i], RingSpec) else RingSpec(lst[i], ring_default, text_default)
@@ -1621,10 +1625,10 @@ def run_gui(base: RingParams, initial: list[RingSpec] | None = None, bed: float 
                 tv.set(fil_label(s.text))
                 hv.set(s.hang)
                 thick_vars[i].set(f"{s.thickness:.1f}")
-            else:                              # empty slot: back to the defaults (Black ring, White letters)
+            else:                              # empty slot: back to the defaults
                 wv.set("")
-                rv.set(fil_label(ring_default))
-                tv.set(fil_label(text_default))
+                rv.set(fil_label(empty_ring))
+                tv.set(fil_label(empty_text))
                 hv.set(DEFAULT_HANG)
                 thick_vars[i].set(f"{DEFAULT_THICKNESS:.1f}")
         state["focus"] = 0
@@ -1707,7 +1711,7 @@ def run_gui(base: RingParams, initial: list[RingSpec] | None = None, bed: float 
     root._status_ring = {"plate_preview": plate_preview, "fill_plate": fill_plate,
                          "save_list": save_list, "load_list": load_list, "slots": slots, "ams": ams,
                          "state": state, "redraw": schedule, "thick_vars": thick_vars,
-                         "toggle_advanced": toggle_advanced, "specs": specs}
+                         "toggle_advanced": toggle_advanced, "specs": specs, "clear": lambda: set_specs([], (1, 2))}
     redraw()
     root.mainloop()
 

@@ -1,28 +1,28 @@
 # Status rings - one ring per line: word | ring filament | letters filament | style | ring thickness
 # (the color names after the filament numbers are only reminders)
 # AMS colors (the window's preview loads these back):
-#ams 1 | Gray | #8e9089
-#ams 2 | Brown | #9d432c
-#ams 3 | Red | #c12e1f
-#ams 4 | Blue | #0a2989
-Bane | 1 Gray | 2 Brown | on ring
-Bless | 1 Gray | 2 Brown | on ring
-Blinded | 1 Gray | 2 Brown | on ring
-Charmed | 1 Gray | 2 Brown | on ring
-Concentration | 1 Gray | 2 Brown | on ring
-Deafened | 1 Gray | 2 Brown | on ring
-Frightened | 1 Gray | 2 Brown | on ring
-Grappled | 1 Gray | 2 Brown | on ring
-Hidden | 1 Gray | 2 Brown | on ring
-Hunter's Mark | 1 Gray | 2 Brown | on ring
-Incapacitated | 1 Gray | 2 Brown | on ring
-Invisible | 1 Gray | 2 Brown | on ring
-Paralyzed | 1 Gray | 2 Brown | on ring
-Petrified | 1 Gray | 2 Brown | on ring
-Poisoned | 1 Gray | 2 Brown | on ring
-Prayer | 1 Gray | 2 Brown | on ring
-Prone | 1 Gray | 2 Brown | on ring
-Restrained | 1 Gray | 2 Brown | on ring
-Stunned | 1 Gray | 2 Brown | on ring
-Unconscious | 1 Gray | 2 Brown | on ring
-Vulnerable | 1 Gray | 2 Brown | on ring
+#ams 1 | Red | #c12e1f
+#ams 2 | Green | #00ae42
+#ams 3 | White | #f5f5f5
+#ams 4 | Black | #1a1a1a
+Bane | 4 Black | 1 Red | hang off | 0.8 mm
+Bless | 2 Green | 3 White | hang off | 0.8 mm
+Blinded | 4 Black | 3 White | hang off | 0.8 mm
+Charmed | 1 Red | 3 White | hang off | 0.8 mm
+Concentration | 2 Green | 3 White | hang off | 0.8 mm
+Deafened | 4 Black | 3 White | hang off | 0.8 mm
+Frightened | 1 Red | 4 Black | hang off | 0.8 mm
+Grappled | 4 Black | 1 Red | hang off | 0.8 mm
+Hidden | 3 White | 4 Black | hang off | 0.8 mm
+Hunter's Mark | 4 Black | 2 Green | hang off | 0.8 mm
+Incapacitated | 1 Red | 3 White | hang off | 0.8 mm
+Invisible | 3 White | 4 Black | hang off | 0.8 mm
+Paralyzed | 1 Red | 3 White | hang off | 0.8 mm
+Petrified | 3 White | 1 Red | hang off | 0.8 mm
+Poisoned | 4 Black | 2 Green | hang off | 0.8 mm
+Prayer | 2 Green | 3 White | hang off | 0.8 mm
+Prone | 4 Black | 3 White | hang off | 0.8 mm
+Restrained | 4 Black | 1 Red | hang off | 0.8 mm
+Stunned | 1 Red | 4 Black | hang off | 0.8 mm
+Unconscious | 1 Red | 3 White | hang off | 0.8 mm
+Vulnerable | 3 White | 1 Red | hang off | 0.8 mm

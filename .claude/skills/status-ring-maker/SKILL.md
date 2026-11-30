@@ -29,7 +29,7 @@ plate is the default ring count in the window and on the command line (`--count`
   the switch ONLY shows/hides those columns: every ring keeps and prints its own values Advanced on or off
   (the user wants a loaded list's thicknesses kept), `hidden_note()` says "N rings use advanced settings"
   while they are hidden; `specs()` == `raw_specs()`, and the values persist in the settings
-  file; **Clear**), **Plate** and **Manage Print** (Preview plate / Export 3MF emphasized on the left,
+  file; **Clear**; **Load list...** replaces every slot and the AMS colors - slots past the list are emptied), **Plate** and **Manage Print** (Preview plate / Export 3MF emphasized on the left,
   Load / Save list on the right) - Plate and Manage Print in column 0 so they match the Rings width,
   the ring preview to the right spanning them; an **AMS colors** section at the top (name + color per AMS
   slot, used by the previews and the exported project; swatch = custom color; presets in
@@ -40,7 +40,7 @@ plate is the default ring count in the window and on the command line (`--count`
   - `py status_ring.py Haste Slowed Hex` -> 24 hang-off rings, 8 of each (words are repeated to fill the plate).
   - `py status_ring.py Haste@3/2 Hex@1/3/onring/1.2mm` -> `word@RING/LETTERS[/onring|/hang][/T mm]`
     filaments, style and ring thickness; others use `--ring-filament` / `--text-filament`
-    (default 4 / 3: Black ring, White letters; empty slots and Clear use these too), `--on-ring`
+    (default 4 / 3: Black ring, White letters; empty slots at start and after Load list use these too, but **Clear** sets every slot to AMS slot 1 ring / slot 2 letters, as the user asked), `--on-ring`
     (letters on the ring; hang off is the default and the old `--hang-off` does nothing) and `--thickness`.
   - `py status_ring.py --list examples\spells_4_filaments.txt` -> lines
     `word | ring | letters | style | thickness` (style `on ring` or `hang off`; both last fields optional).
