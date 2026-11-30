@@ -113,6 +113,7 @@ from what Bambu has in each slot.
 | Path | What |
 |---|---|
 | `status_ring.py` | the program (window + command line) |
+| `CHANGELOG.md` | what changed in each version |
 | `Default.txt` | the rings the window starts with when it has nothing remembered |
 | `examples/` | example ring lists (Load list... them in the window) |
 | `installer/` | builds the Windows program and installer: `powershell -ExecutionPolicy Bypass -File installer\build.ps1` (needs PyInstaller and Inno Setup) |
