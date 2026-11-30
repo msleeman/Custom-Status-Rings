@@ -9,8 +9,7 @@ The first release.
 
 - Make two-color condition / status rings for 1 inch tabletop bases and print them on a
   **Bambu Lab A1** with a 4-slot AMS.
-- Up to 21 words, repeated to fill a full A1 plate: 24 rings with the letters hanging off the edge
-  (the default), or 35 with the letters on the ring.
+- Up to 21 rings may be repeated to fill a full A1 plate.
 - Any of the 4 AMS filaments for each ring and for its letters; previews in your AMS colors.
 - Advanced options per ring: letters on the ring, and ring thickness from 0.6 to 2.0 mm in 0.2 mm
   steps (default 0.8 mm).
