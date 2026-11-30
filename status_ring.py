@@ -1636,7 +1636,11 @@ def run_gui(base: RingParams, initial: list[RingSpec] | None = None, bed: float 
         schedule()
 
     def load_list(path=None):
+        # opens where Default.txt is, with it selected (the examples folder is next to it,
+        # which matters for the installed program, where that folder is hard to find)
         f = path or filedialog.askopenfilename(title="Load ring list",
+                                               initialdir=str(DEFAULT_LIST.parent),
+                                               initialfile=DEFAULT_LIST.name,
                                                filetypes=[("Text", "*.txt"), ("All", "*.*")])
         if not f:
             return
