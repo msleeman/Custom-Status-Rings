@@ -48,24 +48,24 @@ opens the window:
    2.0 mm in 0.2 mm steps (0.6, 0.8, 1.0, 1.2 ...; default 0.8). The letters always stand 1.9 mm
    above the ring, so a 1.2 mm ring is 3.1 mm tall.
 
-
    The very first time - or if you leave every slot empty - it starts with the rings in **`Default.txt`**
    (and its AMS colors, if you have not set your own). It is a normal ring list, so edit it,
    or **Save list...** over it, to change the default.
+
 3. **Manage Print** panel: **Preview plate...** shows every ring on the A1 plate in your AMS
    colors (it updates as you edit); **Export 3MF...** writes the file to open in Bambu Studio.
    **Load list...** / **Save list...** (on the right) read and write ring lists.
 
-**Save list...** writes the rings to a text file together with your AMS colors, so the ring and
-letter colors come back when you **Load list...** it later:
+4. **Save list...** writes the rings to a text file together with your AMS colors, so the ring and
+   letter colors come back when you **Load list...** it later.  Here's an example files:
 
-```
-#ams 1 | Gray | #8e9089
-#ams 3 | Red | #c12e1f
-Haste | 3 Red | 1 Gray | on ring | 0.8 mm
-Raging | 3 Red | 1 Gray | on ring | 1.2 mm
-Bardic Inspiration | 1 Gray | 2 Brown | hang off | 0.8 mm
-```
+   ```
+   #ams 1 | Gray | #8e9089
+   #ams 3 | Red | #c12e1f
+   Haste | 3 Red | 1 Gray | on ring | 0.8 mm
+   Raging | 3 Red | 1 Gray | on ring | 1.2 mm
+   Bardic Inspiration | 1 Gray | 2 Brown | hang off | 0.8 mm
+   ```
 
 ![Plate preview](docs/plate_preview.png)
 
