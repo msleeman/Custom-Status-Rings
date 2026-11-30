@@ -175,6 +175,8 @@ layout the 3MF export uses, so the plate preview matches the file.
 ## Windows installer (releases)
 
 - `APP_VERSION` in status_ring.py is the version (`--version` prints it). Bump it for a release.
+  Also change the version in the README's Download link (`releases/download/vX.Y.Z/CustomStatusRings-Setup-X.Y.Z.exe`)
+  after publishing the release with `gh release create vX.Y.Z ... build/installer/CustomStatusRings-Setup-X.Y.Z.exe`.
 - `installer\build.ps1`: PyInstaller (`--windowed`, onedir) puts the program in
   `build\dist\CustomStatusRings\`, with Default.txt, assets\icon.png, templates\ and examples\ added
   next to status_ring.py inside `_internal\` (the code finds them via `Path(__file__).parent`); then

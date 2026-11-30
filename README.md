@@ -17,13 +17,24 @@ Recommended user flow:
 
 Feel free to submit Pull Requests.  I'd love to add more printer support!
 
+## Download (Windows)
+
+**[Download CustomStatusRings-Setup-1.0.0.exe](https://github.com/msleeman/Custom-Status-Rings/releases/download/v1.0.0/CustomStatusRings-Setup-1.0.0.exe)**
+(about 29 MB) and run it. No Python or anything else is needed. It installs for your Windows user
+(no admin rights), adds **Custom Status Rings** to the Start menu, and can be uninstalled from
+**Settings > Apps** like any other program.
+
+- The installer is not code-signed, so Windows may show "Windows protected your PC". Click
+  **More info**, then **Run anyway**.
+- The installer is not in the file list above: GitHub keeps it on the
+  [Releases](https://github.com/msleeman/Custom-Status-Rings/releases) page (also linked on the
+  right of the repo page), along with the notes for each version.
+
 ![The window](docs/window.png)
 
 ## Setup (once)
 
-**Easiest (Windows, no Python needed):** download `CustomStatusRings-Setup-<version>.exe` from the
-[Releases](https://github.com/msleeman/Custom-Status-Rings/releases) page and run it. It adds
-Custom Status Rings to the Start menu.
+**Windows Installer:**  **[Installer CustomStatusRings-Setup-1.0.0.exe](https://github.com/msleeman/Custom-Status-Rings/releases/download/v1.0.0/CustomStatusRings-Setup-1.0.0.exe)**
 
 **Or run it with Python:**
 
