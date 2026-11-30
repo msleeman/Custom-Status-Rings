@@ -90,7 +90,7 @@ from what Bambu has in each slot.
 | `status_ring.py` | the program (window + command line) |
 | `Default.txt` | the rings the window starts with when it has nothing remembered |
 | `examples/` | example ring lists (Load list... them in the window) |
-| `tools/` | checks and measurements used to build and verify it (need `requirements-dev.txt`) |
+| `tools/` | useful extra tools, not required to use the app: check a 3MF (`verify_3mf.py`), draw a plate picture (`render_plate.py`), retake the screenshots (`gui_screenshot.py`), remake the icon or the Bambu project template (need `requirements-dev.txt`) |
 | `docs/` | screenshots: the window and the plate preview |
 | `assets/` | the app icon (a black ring with "CUSTOM STATUS" in yellow), made by `tools/make_icon.py` |
 | `.claude/skills/status-ring-maker/` | Claude Code skill: how this was made and how to change it |
