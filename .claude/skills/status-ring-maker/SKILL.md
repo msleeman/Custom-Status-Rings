@@ -61,7 +61,11 @@ the letters always stand `text_height` (1.9) above it, hang-off letter columns g
 (its thickness, `p.hanging()` for hang-off); the export, both previews,
 `plate_fit` and `build_plan` all go through it.
 
-List file format (`write_list_file` / `read_list_file` / `read_list_colors`):
+List file format (`write_list_file` / `read_list_file` / `read_list_colors` / `read_list_options`).
+`#setting` lines hold the window's plate options (`PlateOptions`: advanced, word printed twice/once,
+letter spacing 0..1.5 mm, repeat on/off, rings N or `full plate`); lists without them get the
+defaults. Load list applies them, Save list writes them, and `--list` on the command line uses them
+unless `--once` / `--spacing` / `--count` / `--no-fill` / `--full-plate` say otherwise:
 
 ```
 #ams 1 | Gray | #8e9089          <- AMS colors, restored by Load list (comment lines for the CLI)
@@ -142,7 +146,8 @@ layout the 3MF export uses, so the plate preview matches the file.
 - The window calls `SetProcessDpiAwareness(1)` on Windows and scales the canvas, or it is blurry and
   screenshots are clipped on 125%/150% displays.
 - The window saves slots ({word, ring, letters, hang, thickness}; `_saved_slots()` also reads the
-  older [word, ring, letters, notch, hang, thickness] lists) and AMS colors (`ams`: [name, hex] per slot) to
+  older [word, ring, letters, notch, hang, thickness] lists), the plate options (advanced, copies,
+  spacing, repeat, rings: a number or "full"; `_saved_options()`) and AMS colors (`ams`: [name, hex] per slot) to
   `~/.status_ring_settings.json` on close (AMS color changes in the top section apply at once).
   At start the window shows those saved slots (so the last list loaded comes back). When nothing is
   saved, or every slot was left empty, it loads `Default.txt` (`DEFAULT_LIST`, an ordinary ring list
@@ -166,13 +171,18 @@ layout the 3MF export uses, so the plate preview matches the file.
    with Bambu Studio's command line if it is installed.
 3. Window changes: `py tools\gui_screenshot.py docs` writes window.png and plate_preview.png with
    the default AMS colors (it never reads your saved settings) - look at both.
-- The window always starts with a full plate; it does not restore a saved ring count (an old count
-  of 21 once left the last spots of a 24-ring plate empty).
+- A saved ring count is kept only when it is less than a full plate; otherwise "full plate" is saved,
+  which follows what fits (an old fixed count of 21 once left the last spots of a 24-ring plate empty).
 4. Plate layout: `py tools\render_plate.py <file>.3mf plate.png`.
 5. Bambu Studio's command line (C:\Program Files\Bambu Studio\bambu-studio.exe) can slice a plate to
    check it: its result.json has warning_message (empty when fine) and each object's bounding box.
 
 ## Windows installer (releases)
+
+- **Rebuild the installer after every update** that changes what it bundles (status_ring.py,
+  Default.txt, examples/, assets/icon.png, templates/, LICENSE): `powershell -ExecutionPolicy Bypass
+  -File installeruild.ps1`. The user tests with the installed program, so a stale build looks like a
+  bug. Docs-only changes need no rebuild. Rebuilding is not publishing: a release needs the user's OK.
 
 - `APP_VERSION` in status_ring.py is the version (`--version` prints it). Bump it for a release.
   Add a short section for the new version at the top of CHANGELOG.md (newest first; the release

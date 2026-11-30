@@ -73,12 +73,18 @@ opens the window:
    colors (it updates as you edit); **Export 3MF...** writes the file to open in Bambu Studio.
    **Load list...** / **Save list...** (on the right) read and write ring lists.
 
-4. **Save list...** writes the rings to a text file together with your AMS colors, so the ring and
-   letter colors come back when you **Load list...** it later.  Here is an example file:
+4. **Save list...** writes the rings to a text file together with your AMS colors and window
+   settings (Advanced, word printed, letter spacing, repeat and ring count), so they all come back
+   when you **Load list...** it later.  Here is an example file:
 
    ```
    #ams 1 | Gray | #8e9089
    #ams 3 | Red | #c12e1f
+   #setting advanced | off
+   #setting word printed | twice
+   #setting letter spacing | 0.75 mm
+   #setting repeat | on
+   #setting rings | full plate
    Haste | 3 Red | 1 Gray | on ring | 0.8 mm
    Raging | 3 Red | 1 Gray | on ring | 1.2 mm
    Bardic Inspiration | 1 Gray | 2 Brown | hang off | 0.8 mm

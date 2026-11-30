@@ -3,6 +3,12 @@
 What changed in each version of Custom Status Rings. Newest first. Downloads and full release
 notes are on the [Releases](https://github.com/msleeman/Custom-Status-Rings/releases) page.
 
+## Unreleased
+
+- **Load list...** opens at `Default.txt`, with the `examples` folder next to it.
+- Ring lists and the remembered settings now also keep the Advanced switch, word printed
+  twice / once, letter spacing, repeat, and the ring count (or "full plate").
+
 ## 1.0.0 - 2026-11-29
 
 The first release.

@@ -5,6 +5,12 @@
 #ams 2 | Green | #00ae42
 #ams 3 | White | #f5f5f5
 #ams 4 | Black | #1a1a1a
+# Window settings (Load list puts these back too):
+#setting advanced | off
+#setting word printed | twice
+#setting letter spacing | 0.75 mm
+#setting repeat | on
+#setting rings | full plate
 Bane | 4 Black | 1 Red | hang off | 0.8 mm
 Bless | 2 Green | 3 White | hang off | 0.8 mm
 Blinded | 4 Black | 3 White | hang off | 0.8 mm

@@ -703,6 +703,65 @@ def plate_fit(specs: list, p: RingParams = RingParams(), bed: float = A1_BED) ->
 
 
 _AMS_LINE = re.compile(r"^#\s*ams\s+(\d+)\s*\|\s*([^|]*?)\s*\|\s*(#[0-9a-fA-F]{6})\s*$", re.I)
+_SETTING_LINE = re.compile(r"^#\s*setting\s+([^|]+?)\s*\|\s*(.*?)\s*$", re.I)
+MAX_SPACING = 1.5             # mm, the letter spacing slider's range is 0 to this
+
+
+class PlateOptions(NamedTuple):
+    """The window's settings that are not per ring. rings=None means a full plate."""
+    advanced: bool = False       # Advanced switch (only shows / hides the Hang off and Thick mm columns)
+    copies: int = 2              # word printed twice (2) or once (1)
+    spacing: float = RingParams.letter_spacing   # mm extra between letters
+    repeat: bool = True          # "Repeat the slots to make N rings"
+    rings: int | None = None     # N; None = a full plate (follows what fits)
+
+
+def _clean_options(o: PlateOptions) -> PlateOptions:
+    rings = o.rings if isinstance(o.rings, int) and o.rings >= 1 else None
+    return PlateOptions(bool(o.advanced), 1 if o.copies == 1 else 2,
+                        round(min(MAX_SPACING, max(0.0, float(o.spacing))), 2), bool(o.repeat), rings)
+
+
+def _on_off(v: str) -> bool | None:
+    v = v.strip().lower()
+    return True if v in ("on", "yes", "true", "1") else False if v in ("off", "no", "false", "0") else None
+
+
+def read_list_options(path: str) -> PlateOptions:
+    """The '#setting name | value' lines of a list file. Settings a file does not have (older lists)
+    get the defaults."""
+    o = PlateOptions()._asdict()
+    for ln in Path(path).read_text(encoding="utf-8-sig").splitlines():
+        m = _SETTING_LINE.match(ln.strip())
+        if not m:
+            continue
+        key, val = " ".join(m.group(1).lower().split()), m.group(2).strip().lower()
+        if key == "advanced" and _on_off(val) is not None:
+            o["advanced"] = _on_off(val)
+        elif key == "word printed" and val in ("twice", "once"):
+            o["copies"] = 2 if val == "twice" else 1
+        elif key == "letter spacing":
+            mm = re.match(r"^(\d+(?:\.\d+)?)\s*(mm)?$", val)
+            if mm:
+                o["spacing"] = float(mm.group(1))
+        elif key == "repeat" and _on_off(val) is not None:
+            o["repeat"] = _on_off(val)
+        elif key == "rings":
+            if val in ("full", "full plate"):
+                o["rings"] = None
+            elif re.match(r"^\d+$", val):
+                o["rings"] = int(val)
+    return _clean_options(PlateOptions(**o))
+
+
+def format_options(o: PlateOptions) -> list[str]:
+    o = _clean_options(o)
+    return ["# Window settings (Load list puts these back too):",
+            f"#setting advanced | {'on' if o.advanced else 'off'}",
+            f"#setting word printed | {'twice' if o.copies == 2 else 'once'}",
+            f"#setting letter spacing | {o.spacing:g} mm",
+            f"#setting repeat | {'on' if o.repeat else 'off'}",
+            f"#setting rings | {'full plate' if o.rings is None else o.rings}"]
 
 
 def read_list_file(path: str, ring: int = DEFAULT_RING_FILAMENT, text: int = DEFAULT_TEXT_FILAMENT,
@@ -724,14 +783,17 @@ def read_list_colors(path: str) -> dict[int, tuple[str, str]]:
     return out
 
 
-def write_list_file(path: str, specs: list[RingSpec], ams=None) -> None:
-    """Save the rings, with the ring and letter colors. ams: [[name, hex], ...] per AMS slot."""
+def write_list_file(path: str, specs: list[RingSpec], ams=None, options: PlateOptions | None = None) -> None:
+    """Save the rings, with the ring and letter colors (ams: [[name, hex], ...] per AMS slot) and
+    the window's plate options."""
     out = ["# Status rings - one ring per line: word | ring filament | letters filament | style"
            " | ring thickness",
            "# (the color names after the filament numbers are only reminders)"]
     if ams:
         out.append("# AMS colors (the window's preview loads these back):")
         out += [f"#ams {k} | {name} | {hx}" for k, (name, hx) in enumerate(ams, start=1)]
+    if options is not None:
+        out += format_options(options)
     out += [format_spec(s, ams) for s in specs]
     Path(path).write_text("\n".join(out) + "\n", encoding="utf-8")
 
@@ -1123,6 +1185,18 @@ def _saved_slots(saved: dict, ring_default: int, text_default: int) -> list[Ring
     return out if any(sp.word.strip() for sp in out) else None
 
 
+def _saved_options(saved: dict) -> PlateOptions:
+    """The plate options saved when the window last closed (defaults for any not saved)."""
+    d = PlateOptions()
+    try:
+        rings = saved.get("rings", "full")
+        return _clean_options(PlateOptions(bool(saved.get("advanced", d.advanced)), int(saved.get("copies", d.copies)),
+                                           float(saved.get("spacing", d.spacing)), bool(saved.get("repeat", d.repeat)),
+                                           None if rings in (None, "full") else int(rings)))
+    except (TypeError, ValueError):
+        return d
+
+
 def _valid_hex(c) -> bool:
     return isinstance(c, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", c) is not None
 
@@ -1197,11 +1271,13 @@ def run_gui(base: RingParams, initial: list[RingSpec] | None = None, bed: float 
         pass
     saved = _load_settings()
     ams = _load_ams(saved)                     # [[name, "#rrggbb"], ...] one per AMS slot
+    start_opts = _saved_options(saved)         # Advanced, word printed, spacing, repeat, ring count
     if initial is None:                        # what was in the window last time (the last list loaded)
         initial = _saved_slots(saved, ring_default, text_default)
     if initial is None and DEFAULT_LIST.is_file():     # nothing remembered: start from Default.txt
         try:
             initial = read_list_file(DEFAULT_LIST, ring_default, text_default)[:PLATE_SIZE] or None
+            start_opts = read_list_options(DEFAULT_LIST)
             if not saved.get("ams"):           # its AMS colors too, unless you set your own
                 for k, (name, hx) in read_list_colors(DEFAULT_LIST).items():
                     ams[k - 1] = [name[:24], hx]
@@ -1347,7 +1423,7 @@ def run_gui(base: RingParams, initial: list[RingSpec] | None = None, bed: float 
         thick_vars.append(thv)
 
     # bottom of the Rings panel: the Advanced switch and Clear
-    advanced_var = tk.BooleanVar(value=bool(saved.get("advanced", False)))
+    advanced_var = tk.BooleanVar(value=start_opts.advanced)
     bar = ttk.Frame(left)
     bar.grid(row=rows_per_col + 1, column=0, columnspan=16, sticky="ew", pady=(10, 0))
     SWW, SWH = int(38 * dpi), int(20 * dpi)
@@ -1401,10 +1477,12 @@ def run_gui(base: RingParams, initial: list[RingSpec] | None = None, bed: float 
                           style="Panel.TLabelframe",
                           padding=8)
     opts.grid(row=2, column=0, sticky="ew", pady=(10, 0))      # same width as the Rings panel
-    fill_var = tk.BooleanVar(value=True)
-    count_var = tk.IntVar(value=full)          # always start with a full A1 plate (not an old saved count)
-    spacing_var = tk.DoubleVar(value=base.letter_spacing)
-    copies_var = tk.IntVar(value=base.copies)
+    # A saved ring count is kept only when it is less than a full plate ("full plate" follows
+    # what fits, so an old count can never leave spots of a full plate empty)
+    fill_var = tk.BooleanVar(value=start_opts.repeat)
+    count_var = tk.IntVar(value=full if start_opts.rings is None else start_opts.rings)
+    spacing_var = tk.DoubleVar(value=start_opts.spacing)
+    copies_var = tk.IntVar(value=start_opts.copies)
     ttk.Checkbutton(opts, text="Repeat the slots to make", variable=fill_var,
                     command=lambda: schedule()).grid(row=0, column=0, sticky="w")
     ttk.Spinbox(opts, from_=1, to=full, textvariable=count_var, width=4,
@@ -1432,6 +1510,30 @@ def run_gui(base: RingParams, initial: list[RingSpec] | None = None, bed: float 
 
     def params() -> RingParams:
         return replace(base, letter_spacing=round(spacing_var.get(), 2), copies=copies_var.get())
+
+    def get_options() -> PlateOptions:
+        """The window's plate options now (rings=None when the count is a full plate)."""
+        try:
+            n = int(count_var.get())
+        except (tk.TclError, ValueError):
+            n = None
+        n_fit = fit()
+        return _clean_options(PlateOptions(advanced_var.get(), copies_var.get(), spacing_var.get(),
+                                           fill_var.get(), None if n is None or n >= n_fit else n))
+
+    def set_options(o: PlateOptions):
+        o = _clean_options(o)
+        advanced_var.set(o.advanced)
+        copies_var.set(o.copies)
+        spacing_var.set(o.spacing)
+        fill_var.set(o.repeat)
+        if o.rings is None:
+            count_var.set(fit())
+            state["last_fit"] = None           # the next redraw sets it to what fits now
+        else:
+            count_var.set(o.rings)
+            state["last_fit"] = -1             # a chosen count: do not follow the plate size
+        apply_advanced()
 
     def raw_specs() -> list[RingSpec]:
         """What is in the slots, including the hidden Advanced settings."""
@@ -1482,7 +1584,7 @@ def run_gui(base: RingParams, initial: list[RingSpec] | None = None, bed: float 
             cur = int(count_var.get())         # size (35, or 24 with hang-off rings); never more than fits
         except (tk.TclError, ValueError):
             cur = n_fit
-        if cur > n_fit or cur == state.get("last_fit"):
+        if cur > n_fit or cur == state.get("last_fit") or state.get("last_fit", 0) is None:
             count_var.set(n_fit)
         state["last_fit"] = n_fit
         all_specs = specs()
@@ -1655,12 +1757,13 @@ def run_gui(base: RingParams, initial: list[RingSpec] | None = None, bed: float 
                 ams[k - 1] = [name[:24], hx]
             ams_changed()
         set_specs(loaded)
+        set_options(read_list_options(f))      # Advanced, word printed, spacing, repeat, ring count
 
     def save_list(path=None):
         f = path or filedialog.asksaveasfilename(title="Save ring list", defaultextension=".txt",
                                                  filetypes=[("Text", "*.txt")])
         if f:
-            write_list_file(f, [s for s in specs() if s.word.strip()], ams)
+            write_list_file(f, [s for s in specs() if s.word.strip()], ams, get_options())
 
     def export():
         plan = current_plan()
@@ -1693,7 +1796,9 @@ def run_gui(base: RingParams, initial: list[RingSpec] | None = None, bed: float 
             root.config(cursor="")
 
     def save():
-        _save_settings({"ams": ams, "advanced": bool(advanced_var.get()),
+        o = get_options()
+        _save_settings({"ams": ams, "advanced": o.advanced, "copies": o.copies, "spacing": o.spacing,
+                        "repeat": o.repeat, "rings": "full" if o.rings is None else o.rings,
                         "slots": [{"word": s.word, "ring": s.ring, "letters": s.text, "hang": s.hang,
                                    "thickness": s.thickness} for s in raw_specs()]})
 
@@ -1716,7 +1821,7 @@ def run_gui(base: RingParams, initial: list[RingSpec] | None = None, bed: float 
     root._status_ring = {"plate_preview": plate_preview, "fill_plate": fill_plate,
                          "save_list": save_list, "load_list": load_list, "slots": slots, "ams": ams,
                          "state": state, "redraw": schedule, "thick_vars": thick_vars,
-                         "toggle_advanced": toggle_advanced, "specs": specs, "clear": lambda: set_specs([], (1, 2))}
+                         "toggle_advanced": toggle_advanced, "specs": specs, "get_options": get_options, "clear": lambda: set_specs([], (1, 2))}
     redraw()
     root.mainloop()
 
@@ -1754,7 +1859,8 @@ def main(argv=None) -> int:
                     help=f"ring thickness in mm, {MIN_THICKNESS:g} to {MAX_THICKNESS:g} in {THICKNESS_STEP:g} mm steps "
                          f"(default {DEFAULT_THICKNESS:g}), "
                          "for words that do not say (per word: /1.2mm)")
-    ap.add_argument("--spacing", type=float, default=RingParams.letter_spacing, help="extra letter spacing in mm")
+    ap.add_argument("--spacing", type=float, default=None,
+                    help=f"extra letter spacing in mm (default {RingParams.letter_spacing:g}, or the --list file's)")
     ap.add_argument("--once", action="store_true", help="print the word once instead of twice")
     ap.add_argument("--no-notches", action="store_true", help=argparse.SUPPRESS)   # old flag; does nothing
     ap.add_argument("--keep-case", action="store_true", help="do not force UPPERCASE")
@@ -1765,7 +1871,13 @@ def main(argv=None) -> int:
                     help=f"filament for the letters of words without @ (default {DEFAULT_TEXT_FILAMENT})")
     a = ap.parse_args(argv)
 
-    p = RingParams(letter_spacing=a.spacing, copies=1 if a.once else 2,
+    # a --list file's '#setting' lines (word printed, spacing, repeat, ring count), unless a flag says
+    try:
+        lo = read_list_options(a.list) if a.list else PlateOptions()
+    except OSError as exc:
+        ap.error(str(exc))
+    spacing = a.spacing if a.spacing is not None else lo.spacing
+    p = RingParams(letter_spacing=spacing, copies=1 if a.once else lo.copies,
                    uppercase=not a.keep_case)    # font: always Tahoma Bold (--font was removed)
     hang = not a.on_ring                       # default for entries that do not say
     try:
@@ -1788,8 +1900,12 @@ def main(argv=None) -> int:
         for k, (name, hx) in read_list_colors(a.list).items():
             ams[k - 1] = [name, hx]
     full = plate_fit(specs, p, A1_BED)          # 35, or 24 when there are hang-off rings
-    count = full if (a.full_plate or a.count is None) else a.count
-    plan = plan_plate(specs, count, a.full_plate or not a.no_fill)
+    if a.full_plate:
+        count, fill = full, True
+    else:
+        count = a.count if a.count is not None else min(full, lo.rings or full)
+        fill = lo.repeat and not a.no_fill
+    plan = plan_plate(specs, count, fill)
     print(f"{len(plan)} rings for the {PRINTER_NAME} (a full plate is {full}) "
           f"[ring/letters filament]: {summarize(plan)}")
     rings, cache = build_plan(plan, p)
