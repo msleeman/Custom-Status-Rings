@@ -57,7 +57,7 @@ opens the window:
    **Load list...** / **Save list...** (on the right) read and write ring lists.
 
 4. **Save list...** writes the rings to a text file together with your AMS colors, so the ring and
-   letter colors come back when you **Load list...** it later.  Here's an example files:
+   letter colors come back when you **Load list...** it later.  Here is an example file:
 
    ```
    #ams 1 | Gray | #8e9089
