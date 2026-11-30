@@ -104,6 +104,9 @@ from what Bambu has in each slot.
   so check it in the slicer before printing.
 - No kerning (plain letter widths), and long words are squeezed so the two copies never meet.
 
+## License
+
+MIT - see [LICENSE](LICENSE). Free to use, change and share; pull requests are welcome.
+
 ## Thanks to
 - Thanks to other folks who posted their DnD status rings to Bambu Studio as I used those as inspiration for this project.
--
