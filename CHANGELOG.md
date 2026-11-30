@@ -3,7 +3,7 @@
 What changed in each version of Custom Status Rings. Newest first. Downloads and full release
 notes are on the [Releases](https://github.com/msleeman/Custom-Status-Rings/releases) page.
 
-## Unreleased
+## 1.0.1 - 2026-11-29
 
 - **Load list...** opens at `Default.txt`, with the `examples` folder next to it.
 - Ring lists and the remembered settings now also keep the Advanced switch, word printed
