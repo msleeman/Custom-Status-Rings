@@ -25,6 +25,14 @@ Feel free to submit Pull Requests.  I'd love to add more printer support!
 py -m pip install -r requirements.txt
 ```
 
+That is all the app needs. The extra tools in `tools/` are optional; to use them, install
+`requirements-dev.txt` instead. It installs everything above plus matplotlib (for
+`render_plate.py`) and Pillow (for `gui_screenshot.py` and `make_icon.py`):
+
+```powershell
+py -m pip install -r requirements-dev.txt
+```
+
 ## Use
 
 ```powershell
