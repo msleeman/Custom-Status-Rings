@@ -1,0 +1,14 @@
+# Status rings - one ring per line: word | ring filament | letters filament | style | ring thickness
+# (the color names after the filament numbers are only reminders)
+# AMS colors (the window's preview loads these back):
+#ams 1 | Gray | #8e9089
+#ams 2 | Brown | #9d432c
+#ams 3 | Red | #c12e1f
+#ams 4 | Blue | #0a2989
+Haste | 3 Red | 2 Brown | on ring
+Slowed | 4 Blue | 2 Brown | on ring
+Hex | 1 Gray | 3 Red | on ring
+Blessed | 4 Blue | 2 Brown | on ring
+Raging | 3 Red | 1 Gray | on ring
+Concentration | 1 Gray | 2 Brown | on ring
+Hunter's Mark | 2 Brown | 1 Gray | on ring

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# outputs you make yourself (examples/ is kept)
+/*.3mf
+/*.stl
+*_ring.stl
+*_text.stl
+
+# Other people's published ring designs are never put in this repo (their licenses do not allow
+# sharing them). Keep any you own a copy of outside git, e.g. in reference/.
+/reference/

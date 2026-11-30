@@ -1,0 +1,18 @@
+# Status rings - one ring per line: word | ring filament | letters filament | style | ring thickness
+# (the color names after the filament numbers are only reminders)
+# AMS colors (the window's preview loads these back):
+#ams 1 | Red | #c12e1f
+#ams 2 | Green | #00ae42
+#ams 3 | White | #f5f5f5
+#ams 4 | Black | #1a1a1a
+Flamer | 4 Black | 1 Red | hang off | 0.8 mm
+Shukur | 2 Green | 3 White | hang off | 0.8 mm
+Tank Hunter | 4 Black | 2 Green | hang off | 0.8 mm
+MGL | 1 Red | 3 White | hang off | 0.8 mm
+Jetpack Rockets | 4 Black | 1 Red | hang off | 0.8 mm
+Leader | 3 White | 1 Red | hang off | 0.8 mm
+Gives Tokens | 1 Red | 3 White | hang off | 0.8 mm
+Oh S*#@! | 1 Red | 2 Green | hang off | 0.8 mm
+Gives Orders | 2 Green | 3 White | hang off | 0.8 mm
+Panicked | 1 Red | 2 Green | hang off | 0.8 mm
+Suppressed | 1 Red | 3 White | hang off | 0.8 mm
