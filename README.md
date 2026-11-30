@@ -21,6 +21,12 @@ Feel free to submit Pull Requests.  I'd love to add more printer support!
 
 ## Setup (once)
 
+**Easiest (Windows, no Python needed):** download `CustomStatusRings-Setup-<version>.exe` from the
+[Releases](https://github.com/msleeman/Custom-Status-Rings/releases) page and run it. It adds
+Custom Status Rings to the Start menu.
+
+**Or run it with Python:**
+
 ```powershell
 py -m pip install -r requirements.txt
 ```
@@ -98,6 +104,7 @@ from what Bambu has in each slot.
 | `status_ring.py` | the program (window + command line) |
 | `Default.txt` | the rings the window starts with when it has nothing remembered |
 | `examples/` | example ring lists (Load list... them in the window) |
+| `installer/` | builds the Windows program and installer: `powershell -ExecutionPolicy Bypass -File installer\build.ps1` (needs PyInstaller and Inno Setup) |
 | `tools/` | useful extra tools, not required to use the app: check a 3MF (`verify_3mf.py`), draw a plate picture (`render_plate.py`), retake the screenshots (`gui_screenshot.py`), remake the icon or the Bambu project template (need `requirements-dev.txt`) |
 | `docs/` | screenshots: the window and the plate preview |
 | `assets/` | the app icon (a black ring with "CUSTOM STATUS" in yellow), made by `tools/make_icon.py` |

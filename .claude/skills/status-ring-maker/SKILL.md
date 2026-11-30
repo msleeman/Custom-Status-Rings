@@ -171,3 +171,19 @@ layout the 3MF export uses, so the plate preview matches the file.
 4. Plate layout: `py tools\render_plate.py <file>.3mf plate.png`.
 5. Bambu Studio's command line (C:\Program Files\Bambu Studio\bambu-studio.exe) can slice a plate to
    check it: its result.json has warning_message (empty when fine) and each object's bounding box.
+
+## Windows installer (releases)
+
+- `APP_VERSION` in status_ring.py is the version (`--version` prints it). Bump it for a release.
+- `installer\build.ps1`: PyInstaller (`--windowed`, onedir) puts the program in
+  `build\dist\CustomStatusRings\`, with Default.txt, assets\icon.png, templates\ and examples\ added
+  next to status_ring.py inside `_internal\` (the code finds them via `Path(__file__).parent`); then
+  Inno Setup (`installer\CustomStatusRings.iss`, per-user install, no admin) makes
+  `build\installer\CustomStatusRings-Setup-<version>.exe` (~27 MB). `build/` is gitignored.
+- Needs `py -m pip install pyinstaller` and `winget install JRSoftware.InnoSetup` (user scope:
+  `%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe`).
+- Check a build: the exe also takes the command-line arguments (`CustomStatusRings.exe --list x.txt
+  --out y.3mf`, then verify_3mf and a Bambu slice), and a silent install to a temp folder
+  (`/VERYSILENT /NOICONS /CURRENTUSER /DIR=...`), start it, then `unins000.exe /VERYSILENT`.
+- The installer is not code-signed, so Windows SmartScreen warns on first run ("More info" ->
+  "Run anyway"). The installed program shares `~/.status_ring_settings.json` with the script.

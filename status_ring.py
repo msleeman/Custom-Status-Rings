@@ -79,6 +79,7 @@ PLATE_SIZE = 21               # slots in the window
 DEFAULT_THICKNESS = 0.8       # mm, four 0.2 mm layers
 DEFAULT_HANG = True           # letters hang half off the edge by default; "on ring" is an Advanced option
 APP_NAME = "Custom Status Rings"
+APP_VERSION = "1.0.0"         # shown by --version; installer/build.ps1 reads it for the setup file
 MIN_THICKNESS, MAX_THICKNESS = 0.6, 2.0
 THICKNESS_STEP = 0.2          # mm: 0.6, 0.8, 1.0 ... 2.0 - one 0.2 mm layer per step, so it prints exactly
 MAX_FILAMENTS = 4              # AMS slots to choose from (raise this if you have more)
@@ -1725,6 +1726,7 @@ def main(argv=None) -> int:
                     f"({A1_BED:.0f} x {A1_BED:.0f} mm plate; other printers are not supported yet). "
                     "Fewer words than rings are repeated to fill the plate.")
     full = full_plate_count()
+    ap.add_argument("--version", action="version", version=f"{APP_NAME} {APP_VERSION}")
     ap.add_argument("text", nargs="*",
                     help="ring words (quote ones with spaces: \"HUNTER'S MARK\"); add @RING/LETTERS to pick "
                          "filaments for that word, e.g. Haste@3/2; add /onring for letters on the ring and /1.2mm for "
